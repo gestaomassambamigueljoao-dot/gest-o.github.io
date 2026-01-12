@@ -1,0 +1,502 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KUDISSANGA | Sabedoria Ancestral</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Wistia Embed Scripts -->
+    <script src="https://fast.wistia.com/assets/external/E-v1.js" async></script>
+    
+    <!-- Notiflix for Purchase Notifications -->
+    <script src="https://cdn.jsdelivr.net/npm/notiflix@2.6.0/dist/notiflix-aio-2.6.0.min.js"></script>
+    
+    <!-- Babel for in-browser JSX/React transpilation -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              neonGreen: '#39FF14',
+              neonRed: '#FF3131',
+              darkBlack: '#020202',
+            },
+            fontFamily: {
+              orbitron: ['Orbitron', 'sans-serif'],
+              inter: ['Inter', 'sans-serif'],
+            },
+            animation: {
+              'marquee': 'marquee 25s linear infinite',
+              'float': 'float 5s ease-in-out infinite',
+              'pulse-fast': 'pulse 1.2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'bounce-x': 'bounce-x 1s infinite',
+            },
+            keyframes: {
+              marquee: {
+                '0%': { transform: 'translateX(0)' },
+                '100%': { transform: 'translateX(-50%)' },
+              },
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-15px)' },
+              },
+              'bounce-x': {
+                '0%, 100%': { transform: 'translateX(0)' },
+                '50%': { transform: 'translateX(5px)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body { background-color: #020202; color: white; overflow-x: hidden; scroll-behavior: smooth; }
+      .neon-text { text-shadow: 0 0 10px rgba(57, 255, 20, 0.8), 0 0 20px rgba(57, 255, 20, 0.4); }
+      .neon-red-text { text-shadow: 0 0 10px rgba(255, 49, 49, 0.8), 0 0 20px rgba(255, 49, 49, 0.4); }
+      .neon-border { box-shadow: 0 0 15px rgba(57, 255, 20, 0.4); }
+      .ancestral-pattern {
+        background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M40 0L80 40L40 80L0 40L40 0ZM40 15L65 40L40 65L15 40L40 15Z' fill='%2339FF14' fill-opacity='0.02'/%3E%3C/svg%3E");
+      }
+      
+      /* Estilização Premium das Notificações */
+      #NotiflixNotifyWrap .nx-with-icon {
+        background: rgba(10, 10, 10, 0.9) !important;
+        backdrop-filter: blur(10px) !important;
+        border: 1px solid rgba(57, 255, 20, 0.3) !important;
+        border-left: 5px solid #39FF14 !important;
+        color: #fff !important;
+        font-family: 'Orbitron', sans-serif !important;
+        border-radius: 15px !important;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(57, 255, 20, 0.1) !important;
+        padding: 15px !important;
+      }
+      #NotiflixNotifyWrap .nx-with-icon .nx-message {
+        font-size: 11px !important;
+        line-height: 1.4 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.5px !important;
+      }
+    </style>
+    <script type="importmap">
+    {
+      "imports": {
+        "react-dom": "https://esm.sh/react-dom@19.0.0",
+        "react-dom/client": "https://esm.sh/react-dom@19.0.0/client",
+        "react": "https://esm.sh/react@19.0.0",
+        "lucide-react": "https://esm.sh/lucide-react@0.460.0",
+        "@google/genai": "https://esm.sh/@google/genai@1.3.0",
+        "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+        "react/": "https://esm.sh/react@^19.2.3/"
+      }
+    }
+    </script>
+  </head>
+  <body class="ancestral-pattern">
+    <div id="root"></div>
+    <script>
+      window.addEventListener('load', () => {
+        // Cor padrão: Verde Neon
+        const verdeNeon = '#39FF14';
+
+        if (window.Notiflix) {
+          Notiflix.Notify.Init({
+            width: '300px',
+            position: 'left-bottom',
+            distance: '20px',
+            opacity: 1,
+            borderRadius: '15px',
+            timeout: 6000,
+            messageMaxLength: 150,
+            fontFamily: 'Orbitron',
+            fontSize: '11px',
+            useIcon: true,
+            // Garantindo que TODOS os tipos usem o Verde Neon
+            success: {
+              background: '#0a0a0a',
+              textColor: '#fff',
+              notiflixIconColor: verdeNeon,
+            },
+            failure: {
+              background: '#0a0a0a',
+              textColor: '#fff',
+              notiflixIconColor: verdeNeon,
+            },
+            warning: {
+              background: '#0a0a0a',
+              textColor: '#fff',
+              notiflixIconColor: verdeNeon,
+            },
+            info: {
+              background: '#0a0a0a',
+              textColor: '#fff',
+              notiflixIconColor: verdeNeon,
+            },
+          });
+        }
+
+        const names = ['Mateus', 'Ana', 'Carlos', 'Fatima', 'João', 'Beatriz', 'Ricardo', 'Helena', 'Kumba', 'Zola', 'Albano', 'Teresa'];
+        const towns = ['Luanda', 'Benguela', 'Huambo', 'Lubango', 'Cabinda', 'Malanje'];
+        function notify() {
+          const name = names[Math.floor(Math.random() * names.length)];
+          const town = towns[Math.floor(Math.random() * towns.length)];
+          if (window.Notiflix) {
+            // Notificação personalizada em Verde Neon
+            Notiflix.Notify.Success(`🔥 <strong>${name}</strong> de ${town} ACABOU DE ADQUIRIR O KUDISSANGA!`);
+          }
+          setTimeout(notify, Math.random() * 15000 + 15000);
+        }
+        setTimeout(notify, 8000);
+      });
+    </script>
+
+    <script type="text/babel" data-type="module">
+      import React, { useState, useEffect, useRef } from 'react';
+      import ReactDOM from 'react-dom/client';
+      import { GoogleGenAI } from "@google/genai";
+      import { 
+        Activity, 
+        Sparkles, 
+        Bot, 
+        X, 
+        MessageSquare, 
+        Send, 
+        CheckCircle2, 
+        ChevronDown, 
+        HeartPulse,
+        Flame,
+        Droplets,
+        Zap,
+        Moon,
+        Shield,
+        BookOpen,
+        AlertTriangle,
+        Award
+      } from 'lucide-react';
+
+      const CHECKOUT_URL = "https://pay.kambafy.com/checkout/a6bbaa61-d568-4365-803c-7e6687864c55";
+      const PRODUCT_IMAGE_URL = "https://lh3.googleusercontent.com/d/1s_3O0yKSsOmiv61Pv-VGDhfM5Kou1MVx";
+      const FEEDBACK_IMAGE_URL = "https://lh3.googleusercontent.com/d/1ssOnZN9xhwAMNekI94az2sOuPzS6Wpxb";
+
+      const SYSTEM_INSTRUCTION = `
+      Você é MAIANGA_BOT, assistente de IA da Clínica Maianga em Angola.
+      Seu objetivo é vender o Kudissanga (10.500 Kz).
+      Fatos: O Kudissanga é uma fórmula ancestral 100% natural para saúde, energia e vitalidade sexual. Ajuda em impotência, ejaculação precoce, infertilidade, colesterol, diabetes e pressão. Homens e mulheres podem usar. Resultados a partir de 7 dias. O produto é um e-book entregue via e-mail/WhatsApp.
+      Tom: Futurista, ancestral, autoritário e persuasivo. Responda em até 2 linhas.
+      `;
+
+      const PerpetualTimer = () => {
+        const [timeLeft, setTimeLeft] = useState(86400); // 24 horas
+
+        useEffect(() => {
+          const savedEndTime = localStorage.getItem('kudissanga_deadline');
+          let targetTime;
+
+          if (savedEndTime && parseInt(savedEndTime, 10) > Date.now()) {
+            targetTime = parseInt(savedEndTime, 10);
+          } else {
+            targetTime = Date.now() + 86400 * 1000;
+            localStorage.setItem('kudissanga_deadline', targetTime.toString());
+          }
+
+          const interval = setInterval(() => {
+            const remaining = Math.max(0, targetTime - Date.now());
+            setTimeLeft(Math.floor(remaining / 1000));
+            if (remaining === 0) {
+              clearInterval(interval);
+            }
+          }, 1000);
+          
+          return () => clearInterval(interval);
+        }, []);
+
+        const formatTime = (s) => {
+          const h = Math.floor(s / 3600);
+          const m = Math.floor((s % 3600) / 60);
+          const sec = s % 60;
+          return `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${sec.toString().padStart(2, '0')}`;
+        };
+
+        return (
+          <div className="flex flex-col items-center gap-1 bg-neonRed/10 border-2 border-neonRed/40 px-10 py-6 rounded-[2.5rem] shadow-[0_0_40px_rgba(255,49,49,0.3)]">
+            <span className="text-[11px] font-orbitron font-black text-neonRed uppercase tracking-[0.4em]">OFERTA ENCERRA EM:</span>
+            <span className="text-5xl font-orbitron font-black text-neonRed neon-red-text tracking-tighter tabular-nums">
+              {formatTime(timeLeft)}
+            </span>
+          </div>
+        );
+      };
+
+      const FAQItem = ({ q, a }) => {
+        const [open, setOpen] = useState(false);
+        return (
+          <div className="border-b border-white/10">
+            <button onClick={() => setOpen(!open)} className="w-full py-6 flex justify-between items-center text-left group">
+              <span className="font-orbitron font-bold text-[11px] uppercase tracking-wider text-gray-300 group-hover:text-neonGreen transition-colors">{q}</span>
+              <ChevronDown className={`w-4 h-4 text-neonGreen transition-transform duration-300 ${open ? 'rotate-180' : ''}`} />
+            </button>
+            <div className={`overflow-hidden transition-all duration-500 ${open ? 'max-h-60 pb-6' : 'max-h-0'}`}>
+              <p className="text-gray-500 text-[11px] font-inter uppercase leading-relaxed tracking-tighter">{a}</p>
+            </div>
+          </div>
+        );
+      };
+
+      function App() {
+        const [showCTA, setShowCTA] = useState(false);
+        const [chatOpen, setChatOpen] = useState(false);
+        const [messages, setMessages] = useState([{r:'b', t:'SISTEMA DE SUPORTE MAIANGA ONLINE. COMO POSSO AUXILIAR EM SUA TRANSFORMAÇÃO?'}]);
+        const [input, setInput] = useState('');
+        const [loading, setLoading] = useState(false);
+        const scrollRef = useRef(null);
+
+        useEffect(() => {
+          const timer = setTimeout(() => setShowCTA(true), 12000); // VSL delay
+          return () => clearTimeout(timer);
+        }, []);
+
+        useEffect(() => {
+          if (scrollRef.current) scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+        }, [messages, chatOpen]);
+
+        const handleChat = async () => {
+          if (!input.trim() || loading) return;
+          const txt = input;
+          setInput('');
+          setMessages(prev => [...prev, { r: 'u', t: txt }]);
+          setLoading(true);
+          try {
+            const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+            const response = await ai.models.generateContent({
+              model: 'gemini-3-flash-preview',
+              contents: txt,
+              config: { systemInstruction: SYSTEM_INSTRUCTION }
+            });
+            setMessages(prev => [...prev, { r: 'b', t: response.text || "ERRO DE SINCRONIA." }]);
+          } catch (e) {
+            setMessages(prev => [...prev, { r: 'b', t: 'SINAL INSTÁVEL. TENTE NOVAMENTE.' }]);
+          } finally {
+            setLoading(false);
+          }
+        };
+
+        return (
+          <div className="max-w-md mx-auto min-h-screen bg-[#020202] border-x border-white/5 relative">
+            <div className="fixed top-0 left-0 w-full z-50 bg-neonRed py-2.5 overflow-hidden border-b border-black shadow-[0_0_20px_rgba(255,49,49,0.5)]">
+              <div className="flex gap-14 animate-marquee whitespace-nowrap text-[10px] font-orbitron font-black text-black uppercase tracking-widest">
+                <span>UNIDADES LIMITADAS, APROVEITE O PREÇO PROMOCIONAL. • UNIDADES LIMITADAS, APROVEITE O PREÇO PROMOCIONAL.</span>
+              </div>
+            </div>
+
+            <section className="pt-28 pb-12 px-6 space-y-10 text-center">
+              <h1 className="text-3xl font-orbitron font-black leading-tight neon-text uppercase text-white">
+                A Fórmula Africana Que Está Ajudando Homens e Mulheres a Recuperar <span className="text-neonGreen">Saúde, Energia e Vitalidade 10 × MAIS</span>
+              </h1>
+              <p className="text-gray-400 text-[12px] font-inter uppercase tracking-[0.3em] leading-relaxed">
+                O que gerações sempre souberam… agora ao seu alcance.
+              </p>
+              <p className="text-gray-300 text-sm font-inter leading-relaxed max-w-sm mx-auto">
+                Recupere sua energia, equilíbrio hormonal e bem-estar físico e íntimo com um conhecimento ancestral.
+              </p>
+              <div className="relative rounded-3xl overflow-hidden border-2 border-neonGreen/30 shadow-2xl neon-border bg-black aspect-video group">
+                <iframe 
+                  src="https://fast.wistia.net/embed/iframe/a2agj9mhsn?videoFoam=true" 
+                  title="Kudissanga VSL" 
+                  allow="autoplay; fullscreen" 
+                  frameBorder="0" 
+                  className="w-full h-full absolute inset-0"
+                ></iframe>
+              </div>
+              {showCTA && (
+                <a href={CHECKOUT_URL} className="block w-full bg-neonGreen text-black font-orbitron font-black py-7 rounded-2xl text-center text-sm uppercase tracking-[0.2em] shadow-[0_0_60px_rgba(57,255,20,0.6)] animate-pulse hover:scale-[1.02] transition-transform">
+                  QUERO DESPERTAR MINHA FORÇA COM O KUDISSANGA
+                </a>
+              )}
+            </section>
+
+            <section className="px-6 py-20 bg-white/[0.02] border-y border-white/5 space-y-12">
+              <h2 className="text-2xl font-orbitron font-black text-white uppercase text-center">❌ Cansado de tentar tudo… <br/> e continuar no mesmo lugar?</h2>
+              <div className="space-y-6">
+                <p className='text-center text-gray-500 text-sm font-inter'>Você já:</p>
+                {[
+                  'Sofre com ejaculação precoce ou impotência?',
+                  'Sente a energia desaparecer, o desejo diminuir e o corpo enfraquecer?',
+                  'Convive com cólicas, infertilidade, açúcar alto, colesterol ou pressão desregulada?',
+                  'Usa medicamentos que só mascaram o problema e ainda trazem efeitos colaterais?'
+                ].map((item, i) => (
+                  <div key={i} className="flex gap-4 items-start bg-black/50 p-5 rounded-xl border border-neonRed/20">
+                    <AlertTriangle className="w-5 h-5 text-neonRed shrink-0 mt-0.5" />
+                    <p className="text-sm text-gray-400 font-inter">{item}</p>
+                  </div>
+                ))}
+              </div>
+              <div className="bg-neonGreen/10 border border-neonGreen/20 p-8 rounded-3xl text-center space-y-4">
+                  <p className="text-neonGreen font-orbitron font-bold uppercase text-lg italic">"E se o problema não for você… mas o tipo de tratamento que te ensinaram a usar?"</p>
+                  <div className="grid grid-cols-2 gap-4 pt-4">
+                      <div className="text-center space-y-2 border-r border-white/10 pr-2">
+                          <span className="text-sm text-gray-500 font-orbitron uppercase font-bold">Moderna</span>
+                          <p className="text-white font-inter text-xs">Trata <span className="text-neonRed font-bold">sintomas</span>.</p>
+                      </div>
+                      <div className="text-center space-y-2">
+                          <span className="text-sm text-neonGreen font-orbitron uppercase font-bold">Ancestral</span>
+                          <p className="text-white font-inter text-xs">Trata a <span className="text-neonGreen font-bold">raiz</span>.</p>
+                      </div>
+                  </div>
+              </div>
+            </section>
+
+            <section className="px-6 py-24 space-y-12">
+              <h2 className="text-3xl font-orbitron font-black text-white uppercase tracking-tighter text-center">O que é o Kudissanga?</h2>
+              <p className="text-gray-300 text-sm font-inter leading-relaxed text-center">O Kudissanga é uma fórmula tradicional africana usada há gerações para restaurar o equilíbrio natural do corpo, fortalecer a energia vital e tratar problemas íntimos, hormonais e físicos de dentro para fora.</p>
+              <div className="space-y-4">
+                  <div className="bg-white/5 p-4 rounded-lg text-center text-sm uppercase font-orbitron text-gray-400">Não é um remédio químico.</div>
+                  <div className="bg-white/5 p-4 rounded-lg text-center text-sm uppercase font-orbitron text-gray-400">Não é uma solução rápida e vazia.</div>
+                  <div className="bg-neonGreen/10 p-6 rounded-lg text-center text-md uppercase font-orbitron text-neonGreen font-bold tracking-wider">É sabedoria ancestral aplicada com propósito.</div>
+              </div>
+              <div className="bg-gradient-to-br from-white/[0.05] to-transparent p-10 rounded-[3rem] border border-white/10 space-y-8">
+                <h3 className="text-xl font-orbitron font-black text-neonGreen uppercase text-center tracking-tighter">Imagine-se em poucas semanas…</h3>
+                <div className="space-y-5">
+                  {['Mais firmeza, resistência e confiança na cama', 'Aumento do esperma e da vitalidade sexual', 'Corpo mais leve, açúcar e colesterol equilibrados', 'Sono profundo e mente tranquila'].map((text) => (
+                    <div key={text} className="flex gap-4 items-center">
+                      <CheckCircle2 className="w-5 h-5 text-neonGreen shrink-0" />
+                      <span className="text-sm text-white font-inter">{text}</span>
+                    </div>
+                  ))}
+                </div>
+                <p className="text-center text-xs font-orbitron uppercase text-gray-500 tracking-widest pt-4 border-t border-white/10">Tudo isso sem químicos agressivos.</p>
+              </div>
+              <p className="text-center text-sm text-gray-300 font-inter leading-relaxed">O Kudissanga nasce dessa herança. E hoje, pela primeira vez, está disponível em formato acessível para você.</p>
+              <div className="relative group animate-float">
+                <div className="absolute -inset-2 bg-neonGreen/10 blur-xl"></div>
+                <img src={PRODUCT_IMAGE_URL} alt="E-book Kudissanga" className="relative w-full h-auto rounded-2xl border-2 border-neonGreen/30 shadow-2xl" loading="lazy"/>
+              </div>
+              <a href={CHECKOUT_URL} className="block w-full bg-white text-black font-orbitron font-black py-6 rounded-2xl text-center text-sm uppercase tracking-widest hover:bg-neonGreen transition-colors">
+                  QUERO ACESSAR ESSA FÓRMULA
+              </a>
+            </section>
+
+            <section className="px-6 py-20 bg-[#050505] border-y border-white/5 space-y-12">
+              <h2 className="text-2xl font-orbitron font-black text-white uppercase text-center">Principais Benefícios do Kudissanga</h2>
+              <div className="grid grid-cols-2 gap-4">
+                  {[
+                      {i: Flame, t: "Combate ejaculação precoce e impotência"},
+                      {i: HeartPulse, t: "Aumenta esperma e desejo sexual"},
+                      {i: Droplets, t: "Ajuda no tratamento da infertilidade"},
+                      {i: Shield, t: "Reduz colesterol e açúcar no sangue"},
+                      {i: Zap, t: "Regula a pressão arterial"},
+                      {i: Moon, t: "Melhora o sono e a saúde mental"},
+                  ].map(({i: Icon, t}) => (
+                      <div key={t} className="bg-black/50 border border-white/10 p-4 rounded-xl text-center space-y-3">
+                          <Icon className="w-6 h-6 text-neonGreen mx-auto"/>
+                          <p className="text-xs font-inter text-gray-300">{t}</p>
+                      </div>
+                  ))}
+              </div>
+              <p className="text-center text-neonGreen font-bold font-inter text-sm">👉🏽 Um tratamento completo, não apenas um efeito momentâneo.</p>
+            </section>
+            
+            <section className="px-6 py-24 space-y-12">
+              <h2 className="text-2xl font-orbitron font-black text-white uppercase text-center">⏳ Resultados Reais, Relatos Reais</h2>
+              <img src={FEEDBACK_IMAGE_URL} alt="Relatos de clientes" className="rounded-2xl border border-white/10" loading="lazy"/>
+              <p className="text-center text-gray-400 font-inter italic text-sm">"Muitos usuários relatam melhoras visíveis entre 7 e 14 dias, dependendo do organismo e da consistência no uso. O Kudissanga não promete milagres. Ele promove restauração natural."</p>
+            </section>
+
+            <section id="oferta" className="px-6 py-20 text-center space-y-12 bg-black border-y border-neonGreen/20">
+              <h2 className="text-3xl font-orbitron font-black text-white uppercase leading-tight">Oferta Especial por <span className="text-neonRed">Tempo Limitado</span></h2>
+              <p className="text-sm uppercase font-orbitron text-gray-300 tracking-widest">Disponível por apenas 24 horas</p>
+              <PerpetualTimer />
+              <div className="bg-[#0a0a0a] p-8 rounded-[3rem] border border-neonGreen/30 space-y-8">
+                  <p className="text-lg text-gray-700 line-through font-orbitron uppercase">Antes 24.000 kz</p>
+                  <div className="text-6xl font-orbitron font-black text-white neon-text">10.500<span className="text-xl text-neonGreen ml-2 uppercase">Kz</span></div>
+                  <div className="text-left space-y-4 py-6 border-y border-white/10">
+                      <div className="flex items-center gap-3">
+                          <BookOpen className="w-5 h-5 text-neonGreen shrink-0"/>
+                          <p className="text-sm text-gray-300">Receba agora o E-book Kudissanga – Uso, Benefícios e Aplicação Correta</p>
+                      </div>
+                  </div>
+                  <a href={CHECKOUT_URL} className="block w-full bg-neonGreen text-black font-orbitron font-black py-7 rounded-2xl text-center text-sm uppercase tracking-[0.2em] shadow-[0_0_60px_rgba(57,255,20,0.6)] hover:scale-[1.02] transition-transform">
+                      QUERO MEU KUDISSANGA AGORA
+                  </a>
+                  <p className="text-xs text-gray-500 font-orbitron uppercase tracking-widest">Pagamento simples, rápido e seguro.</p>
+              </div>
+            </section>
+
+            <section className="px-6 py-24 bg-[#050505]">
+              <h2 className="text-3xl font-orbitron font-black text-white uppercase mb-12 text-center">Perguntas Frequentes</h2>
+              <div className="space-y-2">
+                <FAQItem q="É 100% natural?" a="Sim. Produzido apenas com ingredientes naturais, sem químicos industriais." />
+                <FAQItem q="Tem efeitos colaterais?" a="Não há relatos de efeitos colaterais quando usado corretamente." />
+                <FAQItem q="Homens e mulheres podem usar?" a="Sim. O Kudissanga atua no equilíbrio do organismo de ambos." />
+                <FAQItem q="Em quanto tempo vejo resultados?" a="Muitas pessoas relatam mudanças a partir de 7 dias." />
+                <FAQItem q="Como recebo o produto?" a="Após a compra, você recebe acesso imediato ao e-book do Kudissanga." />
+                <FAQItem q="Quais são as formas de pagamento?" a="Pagamento simples, rápido e seguro. Aceitamos Multicaixa Express, Pagamento por Referência, Transferência por IBAN e Cartão VISA/Mastercard." />
+              </div>
+            </section>
+
+            <footer className="px-6 py-24 text-center border-t border-white/5 space-y-12 bg-black">
+              <h3 className="text-xl font-orbitron font-black text-white uppercase">🛡 Garantia & Confiança <br/>– Clínica Maianga –</h3>
+              <div className="space-y-3 max-w-xs mx-auto text-left">
+                  {["Mais de 20 anos de experiência em medicina tradicional africana", "Milhares de pacientes atendidos", "Conhecimento real, testado pelo tempo", "Compromisso com saúde natural e consciente"].map(item => (
+                      <div key={item} className="flex items-center gap-3">
+                          <Award className="w-5 h-5 text-neonGreen shrink-0"/>
+                          <p className="text-xs text-gray-400">{item}</p>
+                      </div>
+                  ))}
+              </div>
+              <p className="text-xs font-inter text-gray-700 uppercase tracking-widest pt-8 border-t border-white/10">
+                Contato: <a href="mailto:clinicamaianga567@gmail.com" className="font-bold text-neonGreen/80">clinicamaianga567@gmail.com</a>
+              </p>
+            </footer>
+
+            <div className="fixed bottom-6 right-6 z-[100]">
+              {chatOpen ? (
+                <div className="w-[340px] h-[500px] bg-[#0a0a0a]/95 border border-neonGreen/40 rounded-[2.5rem] flex flex-col shadow-[0_0_80px_rgba(0,0,0,1)] overflow-hidden animate-in fade-in slide-in-from-bottom-12 duration-300 backdrop-blur-xl neon-border">
+                  <div className="p-6 bg-neonGreen/10 flex justify-between items-center border-b border-white/10">
+                    <div className="flex items-center gap-3">
+                      <div className="w-2.5 h-2.5 rounded-full bg-neonGreen animate-pulse shadow-[0_0_10px_#39FF14]"></div>
+                      <span className="text-xs font-orbitron font-black text-white uppercase tracking-widest">MAIANGA_BOT</span>
+                    </div>
+                    <button onClick={() => setChatOpen(false)} className="text-gray-500 hover:text-neonRed transition-all"><X className="w-6 h-6" /></button>
+                  </div>
+                  <div ref={scrollRef} className="flex-1 overflow-y-auto p-6 space-y-6 scrollbar-hide">
+                    {messages.map((m, i) => (
+                      <div key={i} className={`flex ${m.r === 'u' ? 'justify-end' : 'justify-start'}`}>
+                        <div className={`max-w-[85%] p-4 rounded-2xl text-xs leading-relaxed font-inter ${ m.r === 'u' ? 'bg-neonGreen text-black font-bold' : 'bg-white/5 text-gray-300'}`}>{m.t}</div>
+                      </div>
+                    ))}
+                    {loading && <div className="text-neonGreen font-orbitron text-xs animate-pulse">PROCESSANDO...</div>}
+                  </div>
+                  <div className="p-4 bg-black/80 border-t border-white/5 flex gap-3">
+                    <input value={input} onChange={e => setInput(e.target.value)} onKeyPress={e => e.key === 'Enter' && handleChat()} placeholder="SUA DÚVIDA..." className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-xs text-white outline-none focus:border-neonGreen/50 placeholder:text-gray-700 uppercase font-orbitron"/>
+                    <button onClick={handleChat} className="bg-neonGreen text-black p-4 rounded-xl hover:scale-105 active:scale-95 transition-all"><Send className="w-4 h-4" /></button>
+                  </div>
+                </div>
+              ) : (
+                <button onClick={() => setChatOpen(true)} className="w-16 h-16 bg-neonGreen text-black rounded-full flex items-center justify-center shadow-[0_0_40px_rgba(57,255,20,0.7)] hover:scale-110 transition-all animate-float relative border-2 border-black group">
+                  <MessageSquare className="w-8 h-8 group-hover:rotate-6 transition-transform" />
+                  <span className="absolute -top-1 -right-1 w-4 h-4 bg-neonRed rounded-full border-2 border-black"></span>
+                </button>
+              )}
+            </div>
+          </div>
+        );
+      }
+
+      const rootElement = document.getElementById('root');
+      if (!rootElement) {
+        throw new Error("Could not find root element to mount to");
+      }
+
+      const root = ReactDOM.createRoot(rootElement);
+      root.render(
+        <React.StrictMode>
+          <App />
+        </React.StrictMode>
+      );
+    </script>
+  </body>
+</html>
